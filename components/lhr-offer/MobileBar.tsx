@@ -1,48 +1,32 @@
-import type { CSSProperties } from "react";
-import styles from "./lhr-offer.module.css";
-import { GOLD, PHONE_TEL, WHATSAPP_URL } from "./ui";
+"use client";
 
-const outline: CSSProperties = {
-  flex: 1,
-  minHeight: 48,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  border: "1px solid #4A463E",
-  borderRadius: 999,
-  color: "#FFFFFF",
-  textDecoration: "none",
-  fontWeight: 600,
-  fontSize: 15,
-};
+import { scrollToContact } from "@/components/lhrtreatment/scrollToContact";
 
+// Mirrors components/lhrtreatment/MobileActionBar.tsx with the trial CTA.
 export default function MobileBar() {
   return (
-    <div className={styles.mbar}>
-      <a href={PHONE_TEL} aria-label="Call Carewell" style={outline}>
-        Call
-      </a>
-      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={outline}>
-        WhatsApp
-      </a>
-      <a
-        href="#book"
-        style={{
-          flex: 1.6,
-          minHeight: 48,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: GOLD,
-          borderRadius: 999,
-          color: "#171717",
-          textDecoration: "none",
-          fontWeight: 700,
-          fontSize: 15,
-        }}
-      >
-        Book ₹499 Trial
-      </a>
+    <div className="fixed inset-x-0 bottom-1 z-50 rounded-full border-t border-[#c6a03b]/25 bg-white/95 p-1 shadow-[0_-6px_20px_rgba(23,23,23,0.14)] backdrop-blur lg:hidden">
+      <div className="mx-auto grid max-w-[620px] grid-cols-2 gap-3">
+        <a
+          href="tel:+918691895355"
+          className="flex h-12 items-center justify-center gap-2 rounded-full border-2 border-[#171717] text-[14px] font-extrabold text-[#171717] no-underline"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 3h4l1 5-3 2c2 4 3 5 7 7l2-3 4 1v4c0 2-2 3-4 2C9 19 5 15 3 7 2 5 4 3 7 3Z" />
+          </svg>
+          Call Now
+        </a>
+        <button
+          type="button"
+          onClick={scrollToContact}
+          className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#171717] text-[14px] font-extrabold text-white shadow-sm transition hover:bg-[#dd7900] active:scale-[0.98]"
+        >
+          Book ₹499 Trial
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,79 +1,82 @@
-/* eslint-disable @next/next/no-img-element */
-import styles from "./lhr-offer.module.css";
-import { Eyebrow, GOLD, GoldEm, PillCta, SERIF, SectionHeading } from "./ui";
+"use client";
 
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { cormorant, inter } from "@/components/lhrtreatment/fonts";
+import GoldCta from "./GoldCta";
+
+// Used on both /lhr-treatment and /treatment, styled like the other /treatment sections.
 const areas = [
   { name: "Underarms", slug: "underarm", before: "Underarm with visible hair", after: "Smooth underarm after laser hair reduction" },
   { name: "Legs", slug: "legs", before: "Leg with visible hair", after: "Smooth leg after laser hair reduction" },
   { name: "Arms", slug: "arms", before: "Forearm with visible hair", after: "Smooth forearm after laser hair reduction" },
-  { name: "Upper lip", slug: "upper-lip", before: "Upper lip with visible hair", after: "Smooth upper lip after laser hair reduction" },
-  { name: "Bikini line", slug: "bikini", before: "Bikini line with visible hair", after: "Smooth bikini line after laser hair reduction" },
+  { name: "Upper Lip", slug: "upper-lip", before: "Upper lip with visible hair", after: "Smooth upper lip after laser hair reduction" },
+  { name: "Bikini Line", slug: "bikini", before: "Bikini line with visible hair", after: "Smooth bikini line after laser hair reduction" },
 ];
 
+type BeforeAfterProps = {
+  /** Background, so the section contrasts with its neighbours on each page. */
+  tone?: "cream" | "white";
+};
 
-export default function BeforeAfter() {
+export default function BeforeAfter({ tone = "cream" }: BeforeAfterProps) {
   return (
-    <section id="results" style={{ background: "#F7F5F1" }}>
-      <div className={styles.container} style={{ display: "flex", flexDirection: "column", gap: 44 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "center", textAlign: "center" }}>
-          <Eyebrow>What to expect</Eyebrow>
-          <SectionHeading>
-            Smoother skin, <GoldEm>area by area.</GoldEm>
-          </SectionHeading>
+    <section
+      id="results"
+      className={`${inter.className} scroll-mt-20 px-4 py-8 text-[#171717] sm:px-6 sm:py-10 lg:py-12 ${tone === "cream" ? "bg-[#f7f5f1]" : "bg-white"}`}
+      aria-labelledby="lhr-results-heading"
+    >
+      <div className="mx-auto max-w-[1272px]">
+        <div className="mb-10 text-center sm:mb-12">
+          <p className="mb-3 text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">WHAT TO EXPECT</p>
+          <h2
+            id="lhr-results-heading"
+            className={`${cormorant.className} mx-auto max-w-[820px] text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}
+          >
+            Smoother Skin, <span className="text-[#c6a03b]">Area by Area.</span>
+          </h2>
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 24 }}>
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
           {areas.map((area) => (
-            <figure key={area.slug} className={styles.baFigure}>
-              <div style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 6 }}>
-                <img
+            <figure
+              key={area.slug}
+              className="m-0 w-full max-w-[400px] rounded-[18px] border border-[#171717]/10 bg-white p-3 shadow-[0_10px_30px_rgba(23,23,23,.07)] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+            >
+              <div className="relative grid grid-cols-2 gap-1.5">
+                <Image
                   src={`/lhr-treatment/${area.slug}-before.jpg`}
                   alt={area.before}
-                  loading="lazy"
-                  className={styles.baImg}
-                  style={{ borderRadius: "14px 4px 4px 14px" }}
+                  width={273}
+                  height={290}
+                  sizes="(max-width: 640px) 45vw, 200px"
+                  className="h-[180px] w-full rounded-l-[14px] rounded-r-[4px] object-cover sm:h-[220px] lg:h-[250px]"
                 />
-                <img
+                <Image
                   src={`/lhr-treatment/${area.slug}-after.jpg`}
                   alt={area.after}
-                  loading="lazy"
-                  className={styles.baImg}
-                  style={{ borderRadius: "4px 14px 14px 4px" }}
+                  width={273}
+                  height={290}
+                  sizes="(max-width: 640px) 45vw, 200px"
+                  className="h-[180px] w-full rounded-l-[4px] rounded-r-[14px] object-cover sm:h-[220px] lg:h-[250px]"
                 />
                 <span
                   aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "50%",
-                    top: "50%",
-                    transform: "translate(-50%,-50%)",
-                    width: 38,
-                    height: 38,
-                    borderRadius: 999,
-                    background: GOLD,
-                    border: "3px solid #FFFFFF",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
+                  className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-[#c6a03b] text-white shadow-sm"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171717" strokeWidth="2.6">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
                 </span>
               </div>
-              <figcaption style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 600, textAlign: "center", paddingBottom: 4 }}>
-                {area.name}
-              </figcaption>
+              <figcaption className={`${cormorant.className} pb-1 pt-3 text-center text-[22px] font-semibold sm:text-[24px]`}>{area.name}</figcaption>
             </figure>
           ))}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-          <div style={{ fontSize: 13, color: "#5F5A50", textAlign: "center" }}>
+        <div className="mt-10 flex flex-col items-center gap-5 text-center sm:mt-12 sm:gap-6">
+          <p className="max-w-[760px] text-[13px] leading-relaxed text-[#171717]/60 sm:text-[14px]">
             Representative images. Individual results vary with skin type, hair type and number of sessions.
-          </div>
-          <PillCta>Book ₹499 Trial</PillCta>
+          </p>
+          <GoldCta>Book ₹499 Trial</GoldCta>
         </div>
       </div>
     </section>

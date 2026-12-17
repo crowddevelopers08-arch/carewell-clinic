@@ -4,6 +4,7 @@ import WhyChooseUs from "@/components/lhrtreatment/WhyChooseUs";
 import TestimonialsSection from "@/components/lhrtreatment/TestimonialsSection";
 import CurvedRoadmap from "@/components/lhrtreatment/CurvedRoadmap";
 import TreatmentAreas from "@/components/lhrtreatment/TreatmentAreas";
+import BeforeAfter from "@/components/lhr-offer/BeforeAfter";
 import AboutClinic from "@/components/lhrtreatment/clinic-com";
 import AboutDental from "@/components/lhrtreatment/AboutDental";
 import LhrFaq from "@/components/lhrtreatment/faq";
@@ -24,6 +25,7 @@ export default function TreatmentPage() {
       <WhyChooseUs />
       <CurvedRoadmap />
       <TreatmentAreas />
+      <BeforeAfter tone="white" />
       <AboutDental />
       <AboutClinic />
       <LhrFaq />

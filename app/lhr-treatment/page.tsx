@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import styles from "@/components/lhr-offer/lhr-offer.module.css";
-import { lhrSans, lhrSerif } from "@/components/lhr-offer/fonts";
-import { SANS } from "@/components/lhr-offer/ui";
 import Hero from "@/components/lhr-offer/Hero";
 import Reviews from "@/components/lhr-offer/Reviews";
 import WhyCarewell from "@/components/lhr-offer/WhyCarewell";
@@ -22,12 +19,10 @@ export const metadata: Metadata = {
     "Dermatologist-led full body laser hair reduction in Andheri East. 8 sessions for ₹64,999, fixed. 70% reduction or up to 4 sessions free, plus 2 free touch-ups. Book a ₹499 laser trial.",
 };
 
+// Same section designs as /treatment (components/lhrtreatment); copy is the ₹499 LHR offer.
 export default function LhrTreatmentPage() {
   return (
-    <main
-      className={`${styles.root} ${lhrSans.variable} ${lhrSerif.variable}`}
-      style={{ width: "100%", fontFamily: SANS, color: "#171717", background: "#FFFFFF" }}
-    >
+    <main>
       <Hero />
       <Reviews />
       <WhyCarewell />

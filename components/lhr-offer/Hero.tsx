@@ -1,127 +1,221 @@
-/* eslint-disable @next/next/no-img-element */
-import styles from "./lhr-offer.module.css";
-import { CheckIcon, GOLD, GOLD_LIGHT, PHONE_TEL, PillCta, SERIF } from "./ui";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight, Check, Menu, Phone, X } from "lucide-react";
+import { cormorant, inter } from "@/components/lhrtreatment/fonts";
+import AnimatedNumber from "@/components/lhrtreatment/AnimatedNumber";
+import { scrollToContact } from "@/components/lhrtreatment/scrollToContact";
+
+// Layout mirrors components/lhrtreatment/hero.tsx; only the copy is the LHR offer.
+const LOGO_SRC = "/lp-logos.webp";
 
 const navLinks = [
-  { href: "#prices", label: "Prices", active: true },
-  { href: "#process", label: "Process" },
-  { href: "#promise", label: "Results Promise" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#faq", label: "FAQs" },
-  { href: "#book", label: "Contact" },
-];
+  { label: "Home", href: "#home", active: true },
+  { label: "Prices", href: "#prices", active: false },
+  { label: "Process", href: "#lhr-process", active: false },
+  { label: "Results Promise", href: "#promise", active: false },
+  { label: "Reviews", href: "#reviews", active: false },
+  { label: "FAQs", href: "#lhr-faq", active: false },
+  { label: "Contact Us", action: "scroll", active: false },
+] as const;
 
-const highlights = [
+const trustPoints = [
   "70% reduction, or up to 4 sessions free",
   "2 free touch-ups for 12 months",
   "FDA-approved diode laser",
   "Lunch-hour and 9 pm slots",
 ];
 
+const bgSlides = ["/lhr-banner.png", "/lhr-banners.png"];
+
 export default function Hero() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <section className={styles.hero}>
-      <img
-        src="/lhr-treatment/hero-legs-laser.jpg"
-        alt="Laser hair reduction session on the legs at Carewell"
-        fetchPriority="high"
-        className={styles.heroBg}
-      />
-      <div aria-hidden="true" className={styles.heroOverlay} />
-      <div className={styles.heroInner}>
-        <header className={styles.heroHeader}>
-          <div className={styles.heroLogoBox}>
-            <img src="/lhr-treatment/logo.png" alt="Carewell Clinic and Acadamy, Skin Hair Laser" className={styles.heroLogo} />
+    <section id="home" className={`${inter.className} relative w-full scroll-mt-20 overflow-hidden bg-[#171717] lg:min-h-screen`}>
+      {bgSlides.map((src, index) => (
+        <Image
+          key={src}
+          src={src}
+          alt="Laser hair reduction session at Carewell Clinic"
+          fill
+          priority={index === 0}
+          sizes="100vw"
+          className={`lhr-hero-slide lhr-hero-slide-${index + 1} object-cover`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#171717]/95 via-[#171717]/55 to-transparent" />
+
+      <div className="relative z-10 flex flex-col lg:min-h-screen">
+        {/* Nav */}
+        <nav className="mx-auto flex w-full max-w-[1800px] items-center justify-between px-4 py-3 sm:px-6 sm:py-4 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:px-12 lg:py-4">
+          <a href="#" className="relative h-11 w-[170px] shrink-0 rounded-lg bg-white/95 shadow-sm sm:h-12 sm:w-[200px] lg:h-14 lg:w-[254px]">
+            <Image
+              src={LOGO_SRC}
+              alt="Carewell Clinic and Acadamy — Skin, Hair, Laser"
+              fill
+              priority
+              sizes="(max-width: 1023px) 200px, 270px"
+              className="object-contain object-center p-1.5 sm:p-2"
+            />
+          </a>
+
+          <div className="hidden items-center justify-center gap-4 text-[13px] font-medium lg:flex xl:gap-6 xl:text-[14px]">
+            {navLinks.map(({ label, active, ...link }) =>
+              "action" in link ? (
+                <button key={label} type="button" onClick={scrollToContact} className="group cursor-pointer">
+                  <span className="text-white transition-colors group-hover:text-[#c6a03b]">{label}</span>
+                </button>
+              ) : (
+                <a key={label} href={link.href} className="group">
+                  <span className={`transition-colors group-hover:text-[#c6a03b] ${active ? "text-[#c6a03b]" : "text-white"}`}>{label}</span>
+                </a>
+              ),
+            )}
           </div>
-          <nav className={styles.heroNav}>
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} style={{ color: link.active ? GOLD_LIGHT : "#FFFFFF", textDecoration: "none" }}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <div className={styles.hideM} style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <a
-              href={PHONE_TEL}
-              className={styles.heroPhone}
-              style={{ color: "#FFFFFF", textDecoration: "none", fontWeight: 600, fontSize: 15, alignItems: "center", gap: 8 }}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={GOLD_LIGHT} strokeWidth="2" aria-hidden="true">
-                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />
-              </svg>
-              +91 8691895355
+
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-4 lg:gap-5">
+            <a href="tel:+918691895355" className="hidden items-center gap-2.5 text-white md:flex">
+              <Phone size={17} className="text-[#c6a03b]" />
+              <span className="text-[15px] font-medium leading-none">+91 8691895355</span>
             </a>
-            <PillCta padding="7px 7px 7px 20px" fontSize={14} circle={30} icon={13} gap={10}>
-              Book ₹499 Trial
-            </PillCta>
-          </div>
-        </header>
 
-        <div className={styles.heroBody}>
-          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: GOLD_LIGHT }}>
-            Dermatologist-led laser hair reduction · Andheri East
-          </div>
-          <h1 style={{ margin: 0, fontFamily: SERIF, fontWeight: 600, fontSize: "clamp(40px,5.4vw,72px)", lineHeight: 1.04 }}>
-            Full body laser. 8 sessions. ₹64,999. <em style={{ color: GOLD_LIGHT }}>Fixed.</em>
-          </h1>
-          <p className={styles.heroLead}>
-            No hair-density surcharge. A written results promise. And an experienced dermatologist, not a therapist, setting your laser.
-          </p>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))",
-              gap: "14px 28px",
-              fontSize: 15,
-              fontWeight: 500,
-            }}
-          >
-            {highlights.map((item) => (
-              <div key={item} style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                <span
-                  style={{
-                    width: 20,
-                    height: 20,
-                    flex: "none",
-                    borderRadius: 999,
-                    background: GOLD,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <CheckIcon />
-                </span>
-                {item}
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap", paddingTop: 6 }}>
-            <PillCta fontWeight={700} circle={34}>
-              Book ₹499 Laser Trial
-            </PillCta>
-            <span style={{ fontSize: 14, color: "#D6D0C4" }}>
-              Only <strong style={{ color: GOLD_LIGHT }}>[40]</strong> new full-body plans this month ·{" "}
-              <strong style={{ color: "#FFFFFF" }}>[12]</strong> left
-            </span>
-          </div>
-        </div>
+            <button
+              type="button"
+              onClick={scrollToContact}
+              className="hidden shrink-0 cursor-pointer items-center gap-3 rounded-full bg-[#c6a03b] py-2 pl-5 pr-2 text-sm font-medium tracking-[0.03em] shadow-sm transition-colors hover:bg-[#dd7900] sm:inline-flex"
+            >
+              <span className="text-white">Book ₹499 Trial</span>
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#171717]">
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+              </span>
+            </button>
 
-        <div className={styles.heroStats}>
-          <HeroStat value="15+" label="Years of Experience" />
-          <div aria-hidden="true" style={{ width: 1, height: 52, flex: "none", background: "rgba(255,255,255,.3)" }} />
-          <HeroStat value="3,124+" label="Satisfied Patients" />
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="lhr-offer-mobile-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </nav>
+
+        {menuOpen && (
+          <div id="lhr-offer-mobile-menu" className="border-t border-white/10 bg-[#171717]/95 px-4 py-4 sm:px-6 lg:hidden">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {navLinks.map(({ label, active, ...link }) =>
+                "action" in link ? (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      scrollToContact();
+                    }}
+                    className="cursor-pointer rounded-xl px-3 py-2.5 text-left text-[15px] font-medium text-white transition-colors hover:bg-white/10"
+                  >
+                    {label}
+                  </button>
+                ) : (
+                  <a
+                    key={label}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors hover:bg-white/10"
+                  >
+                    <span className={active ? "text-[#c6a03b]" : "text-white"}>{label}</span>
+                  </a>
+                ),
+              )}
+              <a href="tel:+918691895355" className="mt-2 flex items-center gap-2.5 px-3 text-white/80 md:hidden">
+                <Phone size={16} className="text-[#c6a03b]" />
+                <span className="text-[14px] font-medium">+91 8691895355</span>
+              </a>
+            </nav>
+          </div>
+        )}
+
+        {/* Hero content */}
+        <div className="mx-auto flex w-full max-w-[1800px] flex-1 items-center px-4 sm:px-6 lg:px-12">
+          <div className="max-w-[760px] py-6 sm:py-8 lg:py-10">
+            <p className="mb-3 text-[12px] font-semibold tracking-[0.16em] text-[#c6a03b] sm:mb-4 sm:text-[13px]">
+              DERMATOLOGIST-LED LASER HAIR REDUCTION · ANDHERI EAST
+            </p>
+            <h1
+              className={`${cormorant.className} break-words text-[30px] font-semibold leading-[1.15] text-white sm:text-[38px] md:text-[48px] lg:text-[64px] lg:leading-[1.12]`}
+            >
+              Full Body Laser. 8 Sessions. ₹64,999. <em className="italic text-[#c6a03b]">Fixed.</em>
+            </h1>
+
+            <p className="mt-4 max-w-[560px] text-[14px] leading-relaxed text-white/80 sm:mt-5 sm:text-[15px] md:text-[16px] lg:mt-6 lg:text-[17px]">
+              No hair-density surcharge. A written results promise. And an experienced dermatologist, not a therapist, setting your
+              laser.
+            </p>
+
+            <div className="mt-5 grid max-w-[600px] grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:mt-7 lg:gap-y-3">
+              {trustPoints.map((point) => (
+                <div key={point} className="flex items-center gap-2.5 text-[13px] font-medium text-white/90 lg:text-[14px]">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c6a03b]">
+                    <Check size={12} className="text-white" strokeWidth={3} />
+                  </span>
+                  {point}
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={scrollToContact}
+              className="mt-6 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#c6a03b] py-2 pl-5 pr-2 text-[13px] font-medium tracking-[0.03em] shadow-sm transition-colors hover:bg-[#dd7900] sm:gap-3 sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-sm lg:mt-8"
+            >
+              <span className="text-white">Book ₹499 Laser Trial</span>
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#171717] sm:h-8 sm:w-8">
+                <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.5} />
+              </span>
+            </button>
+            <p className="mt-3 text-[12px] text-white/70 sm:text-[13px]">
+              Only <strong className="text-[#c6a03b]">[40]</strong> new full-body plans this month ·{" "}
+              <strong className="text-white">[12]</strong> left
+            </p>
+          </div>
         </div>
       </div>
-    </section>
-  );
-}
 
-function HeroStat({ value, label }: { value: string; label: string }) {
-  return (
-    <div style={{ textAlign: "center" }}>
-      <div className={styles.heroStatValue}>{value}</div>
-      <div style={{ fontSize: 13, color: "#E6E1D8", marginTop: 6 }}>{label}</div>
-    </div>
+      {/* Stats — same placement as the /treatment hero. */}
+      <div className="relative z-10 mt-6 max-sm:mt-0 flex items-center max-sm:justify-start justify-end gap-4 px-4 pb-6 sm:absolute sm:mt-0 sm:bottom-8 sm:right-6 sm:gap-6 sm:px-0 sm:pb-0 lg:bottom-10 lg:right-24 lg:gap-10">
+        <div className="text-right">
+          <AnimatedNumber value="15+" className={`${cormorant.className} block text-[22px] font-semibold leading-none text-white sm:text-[40px]`} />
+          <span className="mt-1 block text-[10px] font-medium text-white/75 sm:mt-1.5 sm:text-[13px]">Years of Experience</span>
+        </div>
+        <div className="h-8 w-px bg-white/25 sm:h-9" />
+        <div className="text-right">
+          <AnimatedNumber value="3,124+" className={`${cormorant.className} block text-[22px] font-semibold leading-none text-white sm:text-[40px]`} />
+          <span className="mt-1 block text-[10px] font-medium text-white/75 sm:mt-1.5 sm:text-[13px]">Satisfied Patients</span>
+        </div>
+      </div>
+
+      <style>{`
+        .lhr-hero-slide { opacity: 0; animation: lhr-hero-fade 10s ease-in-out infinite; }
+        .lhr-hero-slide-1 { animation-delay: 0s; }
+        .lhr-hero-slide-2 { animation-delay: 5s; }
+        @keyframes lhr-hero-fade {
+          0% { opacity: 0; transform: scale(1.09); }
+          4% { opacity: 1; transform: scale(1.08); }
+          46% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0; transform: scale(1); }
+          100% { opacity: 0; transform: scale(1.09); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .lhr-hero-slide { animation: none; opacity: 0; }
+          .lhr-hero-slide-1 { opacity: 1; }
+        }
+      `}</style>
+    </section>
   );
 }
