@@ -25,6 +25,8 @@ type SubmissionBody = {
   pageUrl: string;
   rating: string;
   callback: string;
+  area: string;
+  slot: string;
 };
 
 type TelecrmResponse = Record<string, unknown> & {
@@ -49,6 +51,8 @@ function normalizeSubmission(body: Record<string, unknown>): SubmissionBody {
     pageUrl: toText(body.pageUrl),
     rating: toText(body.rating),
     callback: toText(body.callback),
+    area: toText(body.area),
+    slot: toText(body.slot),
   };
 }
 
@@ -57,6 +61,21 @@ const REVIEW_SOURCE = 'Review Page';
 // Treatment-page contact form (components/lhrtreatment/ContactMapSection.tsx) —
 // lands on its own "LHR Treatments" tab, same column shape as the main leads tab.
 const LHR_TREATMENT_SOURCE = 'lhr treatment';
+
+// ₹499 trial booking form on /lhr-treatment (components/lhr-offer/BookingSection.tsx) —
+// lands on its own "LHR Lead Generation" tab with Area/Slot split into columns.
+const LHR_LEAD_GEN_SOURCE = 'LHR-Lead-Generation';
+const LHR_LEAD_GEN_HEADERS = [
+  'Timestamp',
+  'Form Name',
+  'Name',
+  'Phone',
+  'Area of Interest',
+  'Preferred Slot',
+  'Concern',
+  'URL',
+  'TeleCRM',
+];
 
 // Column shape for the separate "review leads" tab in the Google Sheet.
 const REVIEW_HEADERS = [
@@ -115,6 +134,7 @@ async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatu
 
   const isReview = body.source === REVIEW_SOURCE;
   const isLhrTreatment = body.source === LHR_TREATMENT_SOURCE;
+  const isLhrLeadGen = body.source === LHR_LEAD_GEN_SOURCE;
 
   const row = [
     timestamp,
@@ -151,6 +171,18 @@ async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatu
     telecrmStatus,
   ];
 
+  const lhrLeadGenRow = [
+    timestamp,
+    body.formName,
+    body.name,
+    body.phone,
+    body.area,
+    body.slot,
+    body.concern,
+    body.pageUrl,
+    telecrmStatus,
+  ];
+
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -169,12 +201,17 @@ async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatu
       callback: body.callback,
       isReview,
       isLhrTreatment,
+      isLhrLeadGen,
+      area: body.area,
+      slot: body.slot,
       headers: HEADERS,
       reviewHeaders: REVIEW_HEADERS,
       lhrTreatmentHeaders: HEADERS,
+      lhrLeadGenHeaders: LHR_LEAD_GEN_HEADERS,
       row,
       reviewRow,
       lhrTreatmentRow,
+      lhrLeadGenRow,
     }),
   });
 
@@ -229,6 +266,14 @@ async function pushToTeleCRM(body: SubmissionBody): Promise<TelecrmResponse | nu
 
   const formName = body.formName || body.source || 'Website';
 
+  const isLhrLeadGen = body.source === LHR_LEAD_GEN_SOURCE;
+  const leadGenLines = isLhrLeadGen
+    ? [
+        `Area of Interest: ${body.area || 'Not specified'}`,
+        `Preferred Slot: ${body.slot || 'Not specified'}`,
+      ]
+    : [];
+
   const details = [
     `Form Name: ${formName}`,
     `Name: ${body.name || 'Not specified'}`,
@@ -236,6 +281,7 @@ async function pushToTeleCRM(body: SubmissionBody): Promise<TelecrmResponse | nu
     ...(isReview
       ? [`Rating: ${ratingText}`, `Callback Requested: ${callbackText}`]
       : []),
+    ...leadGenLines,
     `Concern: ${body.concern || 'Not specified'}`,
     `URL: ${body.pageUrl || 'Not specified'}`,
   ].join(' | ');
@@ -253,7 +299,8 @@ async function pushToTeleCRM(body: SubmissionBody): Promise<TelecrmResponse | nu
             { type: 'SYSTEM_NOTE', text: `Callback Requested: ${callbackText}` },
           ]
         : []),
-      { type: 'SYSTEM_NOTE', text: `Condition: ${body.concern || 'Not specified'}` },
+      ...leadGenLines.map((text) => ({ type: 'SYSTEM_NOTE', text })),
+      { type: 'SYSTEM_NOTE', text: `Condition:${body.concern || 'Not specified'}` },
       { type: 'SYSTEM_NOTE', text: `URL: ${body.pageUrl || 'Not specified'}` },
     ],
   };
@@ -308,7 +355,7 @@ async function pushToTeleCRM(body: SubmissionBody): Promise<TelecrmResponse | nu
       synced: confirmed,
       statusCode: res.status,
       leadId: data.leadId || data.id || data.LeadID || null,
-      note: confirmed ? 'TeleCRM did not confirm lead creation' : 'TeleCRM lead confirmed',
+      note: confirmed ? 'TeleCRM lead confirmed' : 'TeleCRM did not confirm lead creation',
     };
   } catch (err) {
     clearTimeout(timeout);

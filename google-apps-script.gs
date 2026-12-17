@@ -10,6 +10,8 @@
  *    - Booking / consultation leads      ->  "Submissions" tab
  *    - Review-funnel leads (/review)     ->  "Reviews" tab
  *    - Treatment-page contact form leads ->  "LHR Treatments" tab
+ *    - /lhr-treatment ₹499 trial form    ->  "LHR Lead Generation" tab
+ *      (form name "LHR-Lead-Generation")
  *
  *  Each type is written ONLY to its own tab — never to "Submissions" as well.
  *
@@ -20,7 +22,8 @@
  *  2. Menu:  Extensions  ->  Apps Script.
  *  3. Delete everything in the editor, paste THIS ENTIRE FILE, press Ctrl+S.
  *  4. (Optional test) In the toolbar function dropdown choose "setupAllTabs"
- *     and click Run. Empty "Reviews" and "LHR Treatments" tabs (with headers)
+ *     and click Run. Empty "Reviews", "LHR Treatments" and
+ *     "LHR Lead Generation" tabs (with headers)
  *     appear if they don't already exist. This proves the script is valid.
  *  5. Deploy the change so the website starts using it:
  *        Deploy  ->  Manage deployments
@@ -39,6 +42,7 @@
 var LEADS_TAB         = 'Submissions';
 var REVIEWS_TAB       = 'Reviews';
 var LHR_TREATMENTS_TAB = 'LHR Treatments';
+var LHR_LEAD_GEN_TAB  = 'LHR Lead Generation';
 
 // ---- Column layouts ------------------------------------------------------
 var LEADS_HEADERS = [
@@ -53,8 +57,13 @@ var LHR_TREATMENTS_HEADERS = [
   'Timestamp', 'Source', 'Name', 'Phone', 'Concern', 'URL', 'TeleCRM'
 ];
 
+var LHR_LEAD_GEN_HEADERS = [
+  'Timestamp', 'Form Name', 'Name', 'Phone', 'Area of Interest', 'Preferred Slot', 'Concern', 'URL', 'TeleCRM'
+];
+
 var REVIEW_SOURCE = 'Review Page';
 var LHR_TREATMENT_SOURCE = 'lhr treatment';
+var LHR_LEAD_GEN_SOURCE = 'LHR-Lead-Generation';
 
 // ==========================================================================
 //  Web app entry points
@@ -72,6 +81,12 @@ function doPost(e) {
       var reviews = getSheet_(REVIEWS_TAB, REVIEWS_HEADERS);
       reviews.appendRow(reviewRow_(data));
       return jsonOut_({ success: true, tab: REVIEWS_TAB });
+    }
+
+    if (isLhrLeadGen_(data)) {
+      var lhrLeadGen = getSheet_(LHR_LEAD_GEN_TAB, LHR_LEAD_GEN_HEADERS);
+      lhrLeadGen.appendRow(lhrLeadGenRow_(data));
+      return jsonOut_({ success: true, tab: LHR_LEAD_GEN_TAB });
     }
 
     if (isLhrTreatment_(data)) {
@@ -92,7 +107,7 @@ function doPost(e) {
 function doGet() {
   return jsonOut_({
     status: 'ok',
-    message: 'Carewell webhook live. Leads -> "' + LEADS_TAB + '", reviews -> "' + REVIEWS_TAB + '", LHR treatment leads -> "' + LHR_TREATMENTS_TAB + '".'
+    message: 'Carewell webhook live. Leads -> "' + LEADS_TAB + '", reviews -> "' + REVIEWS_TAB + '", LHR treatment leads -> "' + LHR_TREATMENTS_TAB + '", LHR-Lead-Generation leads -> "' + LHR_LEAD_GEN_TAB + '".'
   });
 }
 
@@ -104,6 +119,7 @@ function setupAllTabs() {
   getSheet_(LEADS_TAB, LEADS_HEADERS);
   getSheet_(REVIEWS_TAB, REVIEWS_HEADERS);
   getSheet_(LHR_TREATMENTS_TAB, LHR_TREATMENTS_HEADERS);
+  getSheet_(LHR_LEAD_GEN_TAB, LHR_LEAD_GEN_HEADERS);
 }
 
 // ==========================================================================
@@ -118,6 +134,13 @@ function isReview_(data) {
 function isLhrTreatment_(data) {
   if (data.isLhrTreatment === true) return true;
   return String(data.source || '').toLowerCase() === LHR_TREATMENT_SOURCE.toLowerCase();
+}
+
+function isLhrLeadGen_(data) {
+  if (data.isLhrLeadGen === true) return true;
+  var target = LHR_LEAD_GEN_SOURCE.toLowerCase();
+  return String(data.source || '').toLowerCase() === target ||
+         String(data.formName || '').toLowerCase() === target;
 }
 
 function getSheet_(name, headers) {
@@ -166,6 +189,23 @@ function lhrTreatmentRow_(data) {
     data.source || LHR_TREATMENT_SOURCE,
     data.name || '',
     data.phone || '',
+    data.concern || '',
+    data.pageUrl || data.url || '',
+    data.telecrm || ''
+  ];
+}
+
+function lhrLeadGenRow_(data) {
+  if (Object.prototype.toString.call(data.lhrLeadGenRow) === '[object Array]' && data.lhrLeadGenRow.length) {
+    return data.lhrLeadGenRow;
+  }
+  return [
+    data.timestamp || new Date().toISOString(),
+    data.formName || LHR_LEAD_GEN_SOURCE,
+    data.name || '',
+    data.phone || '',
+    data.area || '',
+    data.slot || '',
     data.concern || '',
     data.pageUrl || data.url || '',
     data.telecrm || ''
