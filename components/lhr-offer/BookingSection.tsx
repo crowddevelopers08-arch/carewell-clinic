@@ -65,7 +65,7 @@ export default function BookingSection() {
       if (!response.ok || result?.success !== true) {
         throw new Error(result?.error || "We couldn't submit your request. Please try again.");
       }
-      router.push(`/treatment/thank-you?name=${encodeURIComponent(name)}`);
+      router.push(`/lhr-treatment/thank-you?name=${encodeURIComponent(name)}`);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We couldn't submit your request. Please try again.");
     } finally {
