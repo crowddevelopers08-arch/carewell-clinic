@@ -96,15 +96,14 @@ export default function BookingSection() {
           <iframe
             src={MAP_SRC}
             title="Location map: Carewell Clinic, Marol Pipeline Rd, Andheri East"
-            className="h-[420px] w-full grayscale contrast-125 sm:h-[480px] lg:h-[560px]"
+            className="h-[420px] w-full sm:h-[480px] lg:h-[560px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
 
         <div id="contact" className="scroll-mt-8 rounded-[24px] border border-[#c6a03b]/20 bg-white/95 p-5 shadow-[0_16px_50px_rgba(23,23,23,.06)] sm:p-7">
-          <span className="inline-flex w-fit items-center gap-2 bg-white py-2 text-[12px] font-medium uppercase tracking-[0.18em] text-[#927421] sm:text-[13px]">Contact Now</span>
-          <h2 id={`${formId}-heading`} className={`${cormorant.className} mt-4 text-[28px] font-semibold leading-[1.15] text-[#171717] sm:text-[36px] lg:text-[44px]`}>
+          <h2 id={`${formId}-heading`} className={`${cormorant.className}text-[28px] font-semibold leading-[1.15] text-[#171717] sm:text-[36px] lg:text-[44px]`}>
             Book Your <span className="italic text-[#c6a03b]">₹499 Laser Trial</span>
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed text-[#171717]/65 sm:text-[15px]">

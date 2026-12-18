@@ -19,9 +19,6 @@ export default function TreatmentAreas() {
     <section id="lhr-treatment-areas" className={`${inter.className} scroll-mt-20 bg-[#f7f5f1] px-4 py-8 text-[#171717] sm:px-6 sm:py-10 lg:py-12`} aria-labelledby="treatment-areas-heading">
       <div className="mx-auto max-w-[1272px]">
         <div className="mb-10 text-center sm:mb-12">
-          <p className="mb-3 flex items-center justify-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">
-            LHR TREATMENT AREAS
-          </p>
           <h2 id="treatment-areas-heading" className={`${cormorant.className} mx-auto max-w-[820px] text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>
             Unwanted Hair Anywhere? <span className="text-[#c6a03b]">Find Your Treatment Area.</span>
           </h2>

@@ -79,10 +79,13 @@ export default function Hero() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2.5 sm:gap-4 lg:gap-5">
-            <div className="hidden items-center gap-2.5 text-white md:flex">
+            <a
+              href="tel:+918691895355"
+              className="hidden items-center gap-2.5 rounded-full border border-[#c6a03b]/50 bg-[#171717]/85 px-4 py-2.5 text-white no-underline shadow-sm backdrop-blur-sm transition-colors hover:border-[#c6a03b] hover:bg-[#171717] md:flex"
+            >
               <Phone size={17} className="text-[#c6a03b]" />
-              <span className="text-[15px] font-medium leading-none">+91 8691895355</span>
-            </div>
+              <span className="text-[15px] font-medium leading-none text-white">+91 8691895355</span>
+            </a>
 
             <button
               type="button"

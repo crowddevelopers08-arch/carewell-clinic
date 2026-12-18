@@ -63,9 +63,6 @@ export default function CurvedRoadmap({
     <section id="lhr-process" ref={sectionRef} className={`${styles.section} ${inter.className} scroll-mt-20 bg-white px-4 py-6 text-[#171717] sm:px-6 sm:py-8`} aria-labelledby={`${id}-heading`}>
       <div className="@container mx-auto max-w-[1280px]">
         <div className={`${styles.reveal} mb-5 sm:mb-6`}>
-          <p className="mb-3 flex items-center gap-3 text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">
-            PROCESS
-          </p>
           <h2 id={`${id}-heading`} className={`${cormorant.className} text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>
             {title === "Your Journey to Smoother Skin, Step by Step." ? (
               <>Your Journey to <span className="text-[#c6a03b]">Smoother Skin,</span>{" "}<em className="font-normal">Step by Step.</em></>

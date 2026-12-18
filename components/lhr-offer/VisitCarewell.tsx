@@ -12,14 +12,13 @@ const IMAGE_SRC = "https://res.cloudinary.com/glsztjdl/image/upload/v1790062587/
 function Copy({ desktop }: { desktop?: boolean }) {
   return (
     <>
-      <p className="text-[12px] font-semibold tracking-[0.16em] text-[#c6a03b] sm:text-[13px]">VISIT CAREWELL</p>
       <h2
-        className={`${cormorant.className} mt-5 max-w-[650px] text-[28px] font-semibold leading-[1.15] sm:text-[36px] md:text-[44px] ${desktop ? "lg:text-[52px] lg:leading-[1.12]" : ""}`}
+        className={`${cormorant.className}max-w-[650px] text-[28px] font-semibold leading-[1.15] sm:text-[36px] md:text-[44px] ${desktop ? "lg:text-[52px] lg:leading-[1.12]" : ""}`}
       >
         10 Minutes From <span className="text-[#c6a03b]">Your Office in Marol.</span>
       </h2>
       <p className="mt-4 max-w-[650px] text-[14px] leading-relaxed text-white/80 sm:text-[15px] lg:text-[16px]">
-        1st Floor, Swaroop Aditya Avenue, A-107, Marol Pipeline Rd, J B Nagar, Andheri East, Mumbai 400099. [X] min walk from Marol Naka metro.
+        1st Floor, Swaroop Aditya Avenue, A-107, Marol Pipeline Rd, J B Nagar, Andheri East, Mumbai 400099. 10 min walk from Marol Naka metro.
       </p>
       <p className="mt-2 max-w-[650px] text-[14px] leading-relaxed text-white/80 sm:text-[15px] lg:text-[16px]">
         Mon to Sat [10 am to 9 pm] · Lunch-hour slots 12:30 to 2:30

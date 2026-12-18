@@ -147,7 +147,6 @@ export default function Reviews() {
   return (
     <section id="reviews" className={`${inter.className} scroll-mt-20 bg-white px-4 py-6 text-[#171717] sm:px-6 sm:py-8 lg:py-10`} aria-labelledby="lhr-offer-reviews-heading">
       <div className="mx-auto max-w-[1272px]">
-        <p className="mb-2 text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">PATIENT REVIEWS</p>
         <h2
           id="lhr-offer-reviews-heading"
           className={`${cormorant.className} mb-5 max-w-[1000px] text-[30px] font-semibold leading-[1.15] text-[#171717] sm:mb-6 sm:text-[38px] md:text-[48px] lg:mb-7 lg:text-[64px] lg:leading-[1.12]`}

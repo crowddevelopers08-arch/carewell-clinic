@@ -96,8 +96,7 @@ export default function LhrFaq() {
     <section id="lhr-faq" aria-labelledby="lhr-faq-heading" className={`${inter.className} overflow-hidden bg-white px-4 py-8 sm:px-6 sm:py-10 lg:pb-10`}>
       <div className="mx-auto max-w-[1400px]">
         <Reveal direction="up" className="mx-auto max-w-[850px] text-center">
-          <p className="text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">FAQ’s</p>
-          <h2 id="lhr-faq-heading" className={`${cormorant.className} mt-4 text-[28px] font-semibold leading-[1.15] text-[#171717] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>Have Questions About LHR? <span className="text-[#c6a03b]">We&apos;ve Got Answers.</span></h2>
+          <h2 id="lhr-faq-heading" className={`${cormorant.className} text-[28px] font-semibold leading-[1.15] text-[#171717] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>Have Questions About LHR? <span className="text-[#c6a03b]">We&apos;ve Got Answers.</span></h2>
         </Reveal>
 
         <div className="mt-12 grid items-center gap-8 lg:grid-cols-[1fr_330px_1fr] lg:gap-7 xl:grid-cols-[1fr_370px_1fr] xl:gap-10">

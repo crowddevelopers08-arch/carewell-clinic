@@ -124,7 +124,6 @@ export default function TestimonialsSection({ avatars = {}, ratings = {} }: Test
   return (
     <section id="reviews" className={`${inter.className} scroll-mt-20 bg-white px-4 py-6 text-[#171717] sm:px-6 sm:py-8 lg:py-10`} aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-[1272px]">
-        <p className="mb-2 text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">PATIENT TESTIMONIALS</p>
         <h2 id="testimonials-heading" className={`${cormorant.className} mb-5 max-w-[1000px] text-[30px] font-semibold leading-[1.15] text-[#171717] sm:text-[38px] md:text-[48px] lg:text-[64px] lg:leading-[1.12] sm:mb-6 lg:mb-7`}>
           Hear It From Those Who&apos;ve <span className="text-[#c6a03b]">Experienced LHR.</span>
         </h2>

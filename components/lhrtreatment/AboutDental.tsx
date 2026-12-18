@@ -9,9 +9,6 @@ export default function AboutDental() {
   return (
     <section id="lhr-doctor" className="about-dental scroll-mt-20" aria-labelledby="lhr-doctor-heading">
       <div className="about-dental__header">
-          <span className="about-dental__eyebrow">
-            ABOUT THE DOCTOR
-          </span>
           <h2 id="lhr-doctor-heading" className="about-dental__heading">
             Expert Care Begins{" "}
             <span className="about-dental__heading-em">

@@ -12,7 +12,6 @@ export default function AboutClinic() {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[#171717]/75" aria-hidden="true" />
       <div className="mx-auto max-w-[1272px]">
         <div className="mb-6 text-center sm:mb-8">
-          <p className="mb-3 text-[12px] font-semibold tracking-[0.16em] text-[#e3c776] sm:text-[13px]">ABOUT THE CLINIC</p>
           <h2 id="about-clinic-heading" className={`${cormorant.className} mx-auto max-w-[1000px] text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>
             Where Advanced Technology Meets <span className="text-[#e3c776]">Personalised Care.</span>
           </h2>

@@ -54,10 +54,9 @@ export default function Faq() {
     <section id="lhr-faq" aria-labelledby="lhr-offer-faq-heading" className={`${inter.className} scroll-mt-20 overflow-hidden bg-white px-4 py-8 sm:px-6 sm:py-10 lg:pb-10`}>
       <div className="mx-auto max-w-[1400px]">
         <Reveal direction="up" className="mx-auto max-w-[850px] text-center">
-          <p className="text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">FAQ’s</p>
           <h2
             id="lhr-offer-faq-heading"
-            className={`${cormorant.className} mt-4 text-[28px] font-semibold leading-[1.15] text-[#171717] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}
+            className={`${cormorant.className}text-[28px] font-semibold leading-[1.15] text-[#171717] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}
           >
             Questions <span className="text-[#c6a03b]">Patients Ask.</span>
           </h2>

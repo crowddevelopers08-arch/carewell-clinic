@@ -77,9 +77,12 @@ export default function Hero() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2.5 sm:gap-4 lg:gap-5">
-            <a href="tel:+918691895355" className="hidden items-center gap-2.5 text-white md:flex">
+            <a
+              href="tel:+918691895355"
+              className="hidden items-center gap-2.5 rounded-full border border-[#c6a03b]/50 bg-[#171717]/85 px-4 py-2.5 text-white no-underline shadow-sm backdrop-blur-sm transition-colors hover:border-[#c6a03b] hover:bg-[#171717] md:flex"
+            >
               <Phone size={17} className="text-[#c6a03b]" />
-              <span className="text-[15px] font-medium leading-none">+91 8691895355</span>
+              <span className="text-[15px] font-medium leading-none text-white">+91 8691895355</span>
             </a>
 
             <button
@@ -179,9 +182,16 @@ export default function Hero() {
                 <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.5} />
               </span>
             </button>
-            <p className="mt-3 text-[12px] text-white/70 sm:text-[13px]">
-              Only <strong className="text-[#c6a03b]">[40]</strong> new full-body plans this month ·{" "}
-              <strong className="text-white">[12]</strong> left
+            <p className="mt-4 inline-flex max-w-full items-center gap-2.5 whitespace-nowrap rounded-full border border-[#c6a03b]/70 bg-[#171717]/85 px-3.5 py-2 text-[13px] font-semibold leading-none text-white shadow-[0_0_18px_rgba(198,160,59,0.35)] backdrop-blur-sm sm:px-4 sm:text-[15px]">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#dd7900] opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#dd7900]" />
+              </span>
+              <span>
+                Only <strong className="text-[15px] font-extrabold text-[#c6a03b] sm:text-[17px]">40</strong>{" "}
+                <span className="hidden sm:inline">new full-body </span>plans this month ·{" "}
+                <strong className="rounded-md bg-[#dd7900] px-1.5 py-0.5 text-[15px] font-extrabold text-white sm:text-[17px]">12</strong> left
+              </span>
             </p>
           </div>
         </div>

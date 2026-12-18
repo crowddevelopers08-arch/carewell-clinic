@@ -25,7 +25,6 @@ export default function WhyCarewell() {
   return (
     <section id="why-choose-us" className={`${inter.className} scroll-mt-20 bg-[#f7f5f1] px-4 py-10 text-[#171717] sm:px-6 sm:py-12 lg:py-16`}>
       <div className="mx-auto max-w-[1272px] text-center">
-        <p className="mb-2 text-[12px] font-semibold tracking-[0.16em] text-[#927421] sm:text-[13px]">WHY CAREWELL</p>
         <h2
           className={`${cormorant.className} mx-auto mb-8 max-w-[860px] text-[28px] font-semibold leading-[1.15] text-[#171717] sm:mb-10 sm:text-[36px] md:text-[44px] lg:mb-12 lg:text-[52px] lg:leading-[1.12]`}
         >
@@ -89,10 +88,6 @@ export default function WhyCarewell() {
             ))}
           </div>
         </div>
-
-        <p className="mx-auto mt-6 max-w-[760px] text-[12px] leading-relaxed text-[#171717]/55 sm:text-[13px]">
-          Chain pricing as published on national chains&apos; own laser price pages, December 2026. FDA-approved diode laser · MMC reg. no. [0000]
-        </p>
 
         <div className="mt-8 flex justify-center sm:mt-10">
           <GoldCta>Book ₹499 Trial</GoldCta>

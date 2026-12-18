@@ -26,8 +26,7 @@ export default function FinalCta() {
 
         {/* Desktop / tablet-lg layout — unchanged */}
         <Reveal direction="left" className="relative z-10 hidden flex-col items-start justify-center px-7 py-10 text-white sm:px-12 lg:flex lg:px-16 lg:py-10">
-          <p className="text-[12px] font-semibold tracking-[0.16em] text-[#c6a03b] sm:text-[13px]">FINAL CTA SECTION</p>
-          <h2 className={`${cormorant.className} mt-5 max-w-[650px] text-[28px] font-semibold leading-[1.15] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>
+          <h2 className={`${cormorant.className} max-w-[650px] text-[28px] font-semibold leading-[1.15] sm:text-[36px] md:text-[44px] lg:text-[52px] lg:leading-[1.12]`}>
             Ready for <span className="text-[#c6a03b]">Smoother Skin</span> and Less Unwanted Hair?
           </h2>
           <p className="mt-4 max-w-[650px] text-[14px] leading-relaxed text-white/80 sm:text-[15px] lg:text-[16px]">
@@ -47,8 +46,7 @@ export default function FinalCta() {
         {/* Mobile / tablet layout — label, heading, image, button */}
         <div className="relative z-10 px-7 py-12 text-white sm:px-12 lg:hidden">
           <Reveal direction="left">
-            <p className="text-[12px] font-semibold tracking-[0.16em] text-[#c6a03b] sm:text-[13px]">FINAL CTA SECTION</p>
-            <h2 className={`${cormorant.className} mt-5 max-w-[650px] text-[28px] font-semibold leading-[1.15] sm:text-[36px] md:text-[44px]`}>
+            <h2 className={`${cormorant.className} max-w-[650px] text-[28px] font-semibold leading-[1.15] sm:text-[36px] md:text-[44px]`}>
               Ready for <span className="text-[#c6a03b]">Smoother Skin</span> and Less Unwanted Hair?
             </h2>
           <p className="mt-4 max-w-[650px] text-[14px] leading-relaxed text-white/80 sm:text-[15px] lg:text-[16px]">

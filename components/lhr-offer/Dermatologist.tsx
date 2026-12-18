@@ -10,7 +10,6 @@ export default function Dermatologist() {
   return (
     <section id="lhr-doctor" className="about-dental scroll-mt-20" aria-labelledby="lhr-offer-doctor-heading">
       <div className="about-dental__header">
-        <span className="about-dental__eyebrow">YOUR DERMATOLOGIST</span>
         <h2 id="lhr-offer-doctor-heading" className="about-dental__heading">
           Dermatologist-Led, <span className="about-dental__heading-em">Every Session.</span>
         </h2>
