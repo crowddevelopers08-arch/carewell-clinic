@@ -14,9 +14,9 @@ import Footer from "@/components/lhr-offer/Footer";
 import MobileBar from "@/components/lhr-offer/MobileBar";
 
 export const metadata: Metadata = {
-  title: "Full Body Laser Hair Reduction ₹64,999 Fixed | ₹499 Trial, Andheri East",
+  title: "Full Body Laser Hair Reduction ₹49,999 Fixed | ₹499 Trial, Andheri East",
   description:
-    "Dermatologist-led full body laser hair reduction in Andheri East. 8 sessions for ₹64,999, fixed. 70% reduction or up to 4 sessions free, plus 2 free touch-ups. Book a ₹499 laser trial.",
+    "Dermatologist-led full body laser hair reduction in Andheri East. 8 sessions for ₹49,999 (was ₹64,999), fixed. 70% reduction or up to 4 sessions free, plus 2 free touch-ups. Book a ₹499 laser trial.",
 };
 
 // Same section designs as /treatment (components/lhrtreatment); copy is the ₹499 LHR offer.

@@ -20,7 +20,7 @@ const nextSteps = [
   {
     number: "01",
     title: "We call to confirm your slot",
-    text: "Our care coordinator will call you shortly to lock in your preferred time: lunch hour, after 7 pm or the weekend.",
+    text: "Our care coordinator will call you shortly to fix a time that suits you, including lunch hour, after 7 pm or the weekend.",
   },
   {
     number: "02",

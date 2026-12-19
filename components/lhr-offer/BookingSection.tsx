@@ -8,7 +8,6 @@ import { cormorant, inter } from "@/components/lhrtreatment/fonts";
 // Layout mirrors components/lhrtreatment/ContactMapSection.tsx; the form is the ₹499 trial booking.
 // The card carries id="contact" so every scrollToContact() CTA on the page lands here.
 const AREAS = ["Full body", "Bikini + underarms", "Legs + arms", "Upper lip or chin", "Bikini"] as const;
-const SLOTS = ["Lunch hour", "After 7 pm", "Weekend"] as const;
 
 const MAP_SRC =
   "https://www.google.com/maps/embed?pb=!1m23!1m12!1m3!1d14776.86542977911!2d80.1540219!3d13.06632165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x3be7c9247c2468c5%3A0xf36e253a5fc2bec3!2sCarewell%20Clinic%20and%20Acadamy%20%7C%20Dr.%20Dinesh%20Manjrekar%2C%201st%20Floor%2C%20Swaroop%20Aditya%20Avenue%20Building%2C%20A-107%2C%20Marol%20Pipeline%20Rd%2C%20Kanti%20Nagar%2C%20J%20B%20Nagar%2C%20Andheri%20East%2C%20Mumbai%2C%20Maharashtra%20400099!3m2!1d19.1050005!2d72.8672481!5e1!3m2!1sen!2sin!4v1786168574402!5m2!1sen!2sin";
@@ -20,7 +19,6 @@ const labelClass = "mb-1.5 block text-[13px] font-medium text-[#171717]/75";
 export default function BookingSection() {
   const router = useRouter();
   const formId = useId();
-  const [slot, setSlot] = useState<(typeof SLOTS)[number]>("Lunch hour");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef(false);
@@ -54,8 +52,8 @@ export default function BookingSection() {
           name,
           phone,
           area,
-          slot,
-          concern: `LHR ₹499 trial - ${area} (${slot})`,
+          slot: "",
+          concern: `LHR ₹499 trial - ${area}`,
           pageUrl: window.location.href,
           rating: "",
           callback: "",
@@ -137,34 +135,13 @@ export default function BookingSection() {
                 <label htmlFor={`${formId}-area`} className={labelClass}>
                   Area of Interest
                 </label>
-                <select id={`${formId}-area`} name="area" defaultValue={AREAS[0]} className={fieldClass}>
+                <select id={`${formId}-area`} name="area" defaultValue={AREAS[0]} className={`${fieldClass} cursor-pointer`}>
                   {AREAS.map((area) => (
                     <option key={area} value={area}>
                       {area}
                     </option>
                   ))}
                 </select>
-              </div>
-              <div>
-                <p className={labelClass}>Preferred Slot</p>
-                <div className="flex flex-wrap gap-2">
-                  {SLOTS.map((label) => {
-                    const on = label === slot;
-                    return (
-                      <button
-                        key={label}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => setSlot(label)}
-                        className={`min-h-11 cursor-pointer rounded-full border px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6a03b] ${
-                          on ? "border-[#171717] bg-[#171717] text-white" : "border-[#171717]/15 bg-white text-[#171717] hover:border-[#c6a03b]"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
             </fieldset>
             {error && (
@@ -185,7 +162,7 @@ export default function BookingSection() {
               </button>
             </div>
             <div className="flex flex-wrap justify-between gap-2 text-[12px] text-[#171717]/60 sm:text-[13px]">
-              <span>No advance payment. Pay ₹499 at the clinic on your visit.</span>
+              <span>Our care coordinator will call you to confirm your slot.</span>
               <a href="https://wa.me/918691895355" target="_blank" rel="noopener noreferrer" className="font-medium text-[#927421] hover:text-[#c6a03b]">
                 Prefer WhatsApp?
               </a>

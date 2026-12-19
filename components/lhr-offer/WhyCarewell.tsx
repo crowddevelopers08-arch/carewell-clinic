@@ -13,7 +13,14 @@ const stats = [
 ] as const;
 
 const rows = [
-  ["Full-body price", "₹64,999, fixed and published", "\"Approximate\" range, final quote after hair-density check"],
+  [
+    "Full-body price",
+    <>
+      <s className="text-[#171717]/45">₹64,999</s> ₹49,999, fixed and published{" "}
+      <span className="whitespace-nowrap text-[12px] font-semibold text-[#dd7900]">(limited-time offer)</span>
+    </>,
+    "\"Approximate\" range, final quote after hair-density check",
+  ],
   ["If results fall short", "Up to 4 extra sessions free, in writing", "\"Results vary\""],
   ["Regrowth after the course", "2 free touch-ups within 12 months", "New package"],
   ["Who sets your laser", "Experienced dermatologist signs off every session", "Usually a trained therapist"],

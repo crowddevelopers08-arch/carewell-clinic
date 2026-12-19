@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Clock, Menu, Phone, RefreshCw, ShieldCheck, X, Zap } from "lucide-react";
 import { cormorant, inter } from "@/components/lhrtreatment/fonts";
 import AnimatedNumber from "@/components/lhrtreatment/AnimatedNumber";
 import { scrollToContact } from "@/components/lhrtreatment/scrollToContact";
@@ -21,11 +21,11 @@ const navLinks = [
 ] as const;
 
 const trustPoints = [
-  "70% reduction, or up to 4 sessions free",
-  "2 free touch-ups for 12 months",
-  "FDA-approved diode laser",
-  "Lunch-hour and 9 pm slots",
-];
+  { icon: ShieldCheck, title: "70% reduction", sub: "or up to 4 sessions free" },
+  { icon: RefreshCw, title: "2 free touch-ups", sub: "within 12 months" },
+  { icon: Zap, title: "FDA-approved", sub: "diode laser" },
+  { icon: Clock, title: "Lunch-hour & 9 pm", sub: "appointment slots" },
+] as const;
 
 const bgSlides = ["/lhr-banner.png", "/lhr-banners.png"];
 
@@ -102,7 +102,7 @@ export default function Hero() {
               aria-expanded={menuOpen}
               aria-controls="lhr-offer-mobile-menu"
               onClick={() => setMenuOpen((open) => !open)}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
+              className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -153,24 +153,34 @@ export default function Hero() {
             <h1
               className={`${cormorant.className} break-words text-[30px] font-semibold leading-[1.15] text-white sm:text-[38px] md:text-[48px] lg:text-[64px] lg:leading-[1.12]`}
             >
-              Full Body Laser. 8 Sessions. ₹64,999. <em className="italic text-[#c6a03b]">Fixed.</em>
+              Full Body Laser. 8 Sessions. <s className="text-white/50 decoration-[#c6a03b] decoration-2">₹64,999</s> ₹49,999. <em className="italic text-[#c6a03b]">Fixed.</em>
             </h1>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#dd7900] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm sm:text-[12px]">
+              <Clock className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+              Limited-time offer · Save ₹15,000
+            </p>
 
             <p className="mt-4 max-w-[560px] text-[14px] leading-relaxed text-white/80 sm:mt-5 sm:text-[15px] md:text-[16px] lg:mt-6 lg:text-[17px]">
               No hair-density surcharge. A written results promise. And an experienced dermatologist, not a therapist, setting your
               laser.
             </p>
 
-            <div className="mt-5 grid max-w-[600px] grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:mt-7 lg:gap-y-3">
-              {trustPoints.map((point) => (
-                <div key={point} className="flex items-center gap-2.5 text-[13px] font-medium text-white/90 lg:text-[14px]">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c6a03b]">
-                    <Check size={12} className="text-white" strokeWidth={3} />
+            <ul className="mt-5 grid max-w-[600px] grid-cols-2 gap-2.5 sm:gap-3 lg:mt-7">
+              {trustPoints.map(({ icon: Icon, title, sub }) => (
+                <li
+                  key={title}
+                  className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2.5 backdrop-blur-sm transition-colors hover:border-[#c6a03b]/50 sm:gap-3 sm:px-4 sm:py-3"
+                >
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c6a03b]/15 ring-1 ring-[#c6a03b]/40 sm:h-9 sm:w-9">
+                    <Icon className="h-4 w-4 text-[#c6a03b]" strokeWidth={2.25} aria-hidden="true" />
                   </span>
-                  {point}
-                </div>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-[13px] font-semibold text-white sm:text-[14px] lg:text-[15px]">{title}</span>
+                    <span className="mt-0.5 block text-[11px] text-white/65 sm:text-[12px] lg:text-[13px]">{sub}</span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <button
               type="button"

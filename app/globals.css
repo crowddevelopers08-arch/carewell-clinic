@@ -6,6 +6,12 @@ html, body { margin: 0; min-height: 100%; }
 body { background: var(--cream); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
 a { color: inherit; text-decoration: none; }
 
+/* Tailwind v4 resets buttons to cursor: default; restore the pointer for every clickable control. */
+@layer base {
+  a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), select:not(:disabled), summary, label[for], input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled), input[type="submit"]:not(:disabled) { cursor: pointer; }
+  button:disabled, select:disabled, input:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+}
+
 .site-shell { min-height: 100vh; padding: 27px 24px 18px; }
 .navbar { max-width: 1080px; height: 43px; margin: 0 auto 28px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -.5px; }

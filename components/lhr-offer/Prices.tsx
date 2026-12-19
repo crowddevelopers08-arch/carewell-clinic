@@ -6,7 +6,7 @@ import GoldCta from "./GoldCta";
 
 // Layout mirrors components/lhrtreatment/TreatmentAreas.tsx (floating gold icon circles), with prices.
 const plans = [
-  { id: "full-body", icon: "/tre-lhr-4.png", name: "Full Body", price: "₹64,999", note: "8 sessions · ₹80,000 if paid per session", featured: true },
+  { id: "full-body", icon: "/tre-lhr-4.png", name: "Full Body", price: "₹49,999", oldPrice: "₹64,999", note: "8 sessions · ₹80,000 if paid per session", featured: true },
   { id: "legs-arms", icon: "/tre-lhr-3.png", name: "Legs + Arms", price: "₹35,800", note: "6 sessions" },
   { id: "bikini-underarms", icon: "/tre-lhr-2.png", name: "Bikini + Underarms", price: "₹27,200", note: "6 sessions" },
   { id: "bikini", icon: "/tre-lhr-2.png", name: "Bikini", price: "₹21,600", note: "6 sessions" },
@@ -55,7 +55,15 @@ export default function Prices() {
                 </span>
               </div>
               <h3 className="mt-2 text-[14px] font-semibold leading-snug text-[#171717] sm:text-[16px]">{plan.name}</h3>
+              {"oldPrice" in plan && (
+                <p className={`${cormorant.className} text-[18px] font-semibold leading-none text-[#171717]/45 line-through sm:text-[20px]`}>{plan.oldPrice}</p>
+              )}
               <p className={`${cormorant.className} text-[28px] font-semibold leading-none sm:text-[32px]`}>{plan.price}</p>
+              {"oldPrice" in plan && (
+                <span className="rounded-full bg-[#dd7900] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white sm:text-[11px]">
+                  Limited-time offer
+                </span>
+              )}
               <p className="text-[12px] leading-snug text-[#171717]/60 sm:text-[13px]">{plan.note}</p>
             </div>
           ))}
